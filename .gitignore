@@ -1,0 +1,12 @@
+# База данных и загруженные пользователями файлы не коммитим
+/data/*.sqlite
+/data/*.sqlite-wal
+/data/*.sqlite-shm
+/uploads/*
+!/uploads/.htaccess
+!/uploads/.gitkeep
+
+# Системное
+.DS_Store
+Thumbs.db
+*.log

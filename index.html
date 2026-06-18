@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Путеводитель по России — Краснодарский край · Челябинская область · Татарстан</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+  integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#/">
+      <span class="mark">ПР</span>
+      <span>Путеводитель<small>Туризм и гостеприимство</small></span>
+    </a>
+    <div class="spacer"></div>
+    <nav class="topnav">
+      <a class="navlink" href="#/">Главная</a>
+      <div class="authbox" id="authBox"></div>
+    </nav>
+    <button class="btn coral" id="addBtnTop">+ <span class="full">Добавить место</span></button>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="brand2">Путеводитель по России</div>
+      <div style="margin-top:6px">Регионы России: природа, история и города — на одной карте</div>
+    </div>
+    <div style="max-width:34ch">Карты — OpenStreetMap. Места и фотографии хранятся на сервере и видны всем посетителям.</div>
+  </div>
+</footer>
+
+<button class="btn coral fab" id="addBtnFab">+ <span class="full">Добавить место</span></button>
+
+<div class="overlay" id="overlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <header>
+      <h2 id="modalTitle">Новое место</h2>
+      <button class="x" id="modalClose" aria-label="Закрыть">✕</button>
+    </header>
+    <div class="form">
+      <div class="field">
+        <label>Название <span class="req">*</span></label>
+        <input id="f_name" type="text" placeholder="Например, Смотровая площадка">
+      </div>
+      <div class="two">
+        <div class="field">
+          <label>Регион <span class="req">*</span></label>
+          <select id="f_region"></select>
+        </div>
+        <div class="field">
+          <label>Категория</label>
+          <select id="f_cat">
+            <option>Природа</option><option>Парк</option><option>Горы</option>
+            <option>Озеро</option><option>История</option><option>Архитектура</option>
+            <option>Город</option><option>Религия</option><option>Музей</option>
+            <option>Развлечения</option>
+          </select>
+        </div>
+      </div>
+      <div class="field" id="zoneField">
+        <label>Зона</label>
+        <select id="f_zone"></select>
+        <div class="hint">Часть региона, к которой относится место.</div>
+      </div>
+      <div class="field">
+        <label>Короткое описание</label>
+        <input id="f_short" type="text" placeholder="Одной фразой, что это за место">
+      </div>
+      <div class="field">
+        <label>Полное описание</label>
+        <textarea id="f_long" placeholder="Расскажите подробнее: что посмотреть, чем интересно..."></textarea>
+      </div>
+      <div class="field">
+        <label>Адрес</label>
+        <input id="f_addr" type="text" placeholder="Город, улица">
+      </div>
+      <div class="field">
+        <label>Фотографии</label>
+        <label class="dropzone" id="dropzone">
+          <input id="f_files" type="file" accept="image/*" multiple>
+          <div class="dz-emoji">📷</div>
+          <div class="dz-main">Нажмите или перетащите фото сюда</div>
+          <div class="dz-sub">JPG, PNG, WEBP, GIF — до 6 МБ каждое, можно несколько</div>
+        </label>
+        <div class="previews" id="previews"></div>
+      </div>
+      <div class="field">
+        <label>Или ссылки на фото</label>
+        <input id="f_img" type="text" placeholder="https://...jpg, https://...jpg — через запятую">
+        <div class="hint">Необязательно. Если фото нет — подберём тематическое по категории.</div>
+      </div>
+      <div class="field">
+        <label>Координаты <span class="req">*</span></label>
+        <div class="two">
+          <input id="f_lat" type="number" step="0.0001" placeholder="Широта, напр. 45.0354">
+          <input id="f_lng" type="number" step="0.0001" placeholder="Долгота, напр. 38.9753">
+        </div>
+        <div class="hint">Кликните по карте, чтобы поставить метку — координаты заполнятся сами.</div>
+        <div class="pickmap" id="pickmap"></div>
+      </div>
+    </div>
+    <div class="form-foot">
+      <span class="err" id="formErr"></span>
+      <button class="btn ghost" id="modalCancel">Отмена</button>
+      <button class="btn coral" id="modalSave">Сохранить место</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
